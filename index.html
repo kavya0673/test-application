@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerable Web App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .vuln-list { background: #f9f9f9; padding: 20px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Vulnerable Web Application</h1>
+    <p>This application contains multiple security vulnerabilities for educational purposes.</p>
+    
+    <h2>Available Endpoints</h2>
+    <ul>
+        <li><a href="/users?search=admin">SQL Injection - /users?search=</a></li>
+        <li><a href="/ping?host=google.com">Command Injection - /ping?host=</a></li>
+        <li><a href="/files?filename=../../../windows/system32/drivers/etc/hosts">Path Traversal - /files?filename=</a></li>
+        <li><a href="/search?q=<script>alert('XSS')</script>">Reflected XSS - /search?q=</a></li>
+        <li><a href="/dashboard">Missing Security Headers - /dashboard</a></li>
+        <li><a href="/sensitive">Sensitive Data Exposure - /sensitive</a></li>
+        <li><a href="/error">Improper Error Handling - /error</a></li>
+    </ul>
+    
+    <h2>Known Vulnerabilities</h2>
+    <div class="vuln-list">
+        <ul>
+            <li>SQL Injection in /users endpoint</li>
+            <li>Command Injection in /ping endpoint</li>
+            <li>Path Traversal in /files endpoint</li>
+            <li>Reflected XSS in /search endpoint</li>
+            <li>Stored XSS in /comment endpoint</li>
+            <li>Insecure Direct Object Reference in /profile/:id</li>
+            <li>Hardcoded Credentials in /api/protected</li>
+            <li>Missing Security Headers</li>
+            <li>Improper Error Handling</li>
+            <li>Missing CSRF Protection</li>
+            <li>Missing Rate Limiting</li>
+        </ul>
+    </div>
+    
+    <h2>Test Payloads</h2>
+    <p>SQL Injection: <code>admin' OR '1'='1</code></p>
+    <p>Command Injection: <code>;ls -la</code></p>
+    <p>XSS: <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+</body>
+</html>
